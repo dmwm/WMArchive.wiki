@@ -22,6 +22,8 @@ Although this is not real life example since it starts with unmerged file. user 
 
 ### For Merge job type case
 
+The agent follows up this cycle: inputLFN -> Process job -> Merge jobs -> log collect. We should be able to look-up log archive based on any LFN, either from merged or un-merged jobs.
+
 * User give logical file name (LFN)
 
 i.e. From https://github.com/dmwm/WMArchive/blob/master/test/data/samples/MergeSuccessFwjr.json
@@ -33,7 +35,7 @@ following is a user input
 ```
 
 1. Search the document A.root is in "LFNArray" list.
-2. Check the job type, if it is  meta_data.jobtype == "Merge" 
+2. Check the job type, if it is meta_data.jobtype == "Merge"
 3. Retrieve all input files (it should be multiple input files) 
    * you can check the file name without unmerged string and exclude logArchive.tar.gz file
    * Of get from steps[...].input[...].lfn
