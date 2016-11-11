@@ -11,6 +11,10 @@ give me the logArchive for the job that produced this file
 `source /data/wma/setup.sh`
 5. copy a python script - that will find the tarball - to your own area:
 `cd /data/wma/test/FindLogTarball.py /data/user/amaltaro/`
+
+Better, take code from github repository:
+https://github.com/dmwm/WMArchive/blob/master/src/python/WMArchive/PySpark/LogFinder.py
+
 6. construct a json spec file with your query. This query must have the LFN that you are looking for and a time range to be searched. In this case it would be (e.g. lfn.json):
 `{"spec":{"lfn":"/store/unmerged/RunIISummer15wmLHEGS/ST_FCNC-TLL_Tleptonic_kappa_zut-MadGraph5-pythia8/LHE/MCRUN2_71_V1-v1/130000/A685DDD8-5CA1-E611-9020-A0000420FE80.root","timerange":[20160801,20160802]}, "fields":["wmaid"]}`
 7. finally, run your spark job with the `myspark` script. Depending on the time range, it can take > 10min.
