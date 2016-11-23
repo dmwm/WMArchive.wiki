@@ -1,6 +1,6 @@
-### Simple case - rare case (There is no merge job)
+### Simple case - (There is no merge job)
 
-* Users give a logical file name. (LFN - A.root)
+* Users give a logical file name. (LFN - A-unmerged.root)
 
 i.e. From https://github.com/dmwm/WMArchive/blob/master/test/data/samples/ProcessingSuccessFwjr.json
 
@@ -11,12 +11,13 @@ following is a user input
 
 Although this is not real life example since it starts with unmerged file. user input should be always from merged file. (Merged file could be generated from Processing and Production job without Merge job)
 ```
-1. Search the document A.root is in "LFNArray".
-2. if it is exist in "LFNArray" check it is output of the job by checking "steps[0...].output.outputLFNs"
-2. Check the meta_data.jobtype (if it not "Merge" follow the next step if it is "Merge" follow merge job case below)
+0. Check the meta_data.jobtype (if it not "Merge" follow the next step if it is "Merge" follow merge job case below)
+1. Search the document A-unmerged.root is in "LFNArray".
+2. If it is exist in "LFNArray" check it is output of the job by checking "steps[0...].output.outputLFNs"
+   Only select the document
 3. Find the file which ends with logArchive.tar.gz in LFNArray lists in the same documents 
    (Don't need to check this is output of logArchive since it should always output file in step0[]..output.outputLFNs) - This is intermediate result (specific log for this job).
-4. Search again the documents with job type == LogCollect and contains logArchive.tar.gz file above as input file. Check whether that file is in "LFNArray"
+4. Search again the documents with job type == LogCollect and contains logArchive.tar.gz file above as INPUT file. Check whether that file is in "LFNArray"
 
 5. return its output file (LFN/PFN)  - steps[...].outputLFNs - this is final result.
 
