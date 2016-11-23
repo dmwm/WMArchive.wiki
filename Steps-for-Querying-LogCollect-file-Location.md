@@ -11,15 +11,16 @@ following is a user input
 
 Although this is not real life example since it starts with unmerged file. user input should be always from merged file. (Merged file could be generated from Processing and Production job without Merge job)
 ```
-0. Check the meta_data.jobtype (if it not "Merge" follow the next step if it is "Merge" follow merge job case below)
-1. Search the document A-unmerged.root is in "LFNArray".
-2. If it is exist in "LFNArray" check it is output of the job by checking "steps[0...].output.outputLFNs"
-   Only select the document
-3. Find the file which ends with logArchive.tar.gz in LFNArray lists in the same documents 
-   (Don't need to check this is output of logArchive since it should always output file in step0[]..output.outputLFNs) - This is intermediate result (specific log for this job).
-4. Search again the documents with job type == LogCollect and contains logArchive.tar.gz file above as INPUT file. Check whether that file is in "LFNArray"
 
-5. return its output file (LFN/PFN)  - steps[...].outputLFNs - this is final result.
+1. Search the document A-unmerged.root is in "LFNArray".
+2. Check the meta_data.jobtype (if it not "Merge" follow the next step if it is "Merge" follow merge job case below)
+3. If it is exist in "LFNArray" check it is output of the job by checking "steps[0...].output.outputLFNs"
+   Only select the document
+4. Find the file which ends with logArchive.tar.gz in LFNArray lists in the same documents 
+   (Don't need to check this is output of logArchive since it should always output file in step0[]..output.outputLFNs) - This is intermediate result (specific log for this job).
+5. Search again the documents with job type == LogCollect and contains logArchive.tar.gz file above as INPUT file. Check whether that file is in "LFNArray"
+
+6. return its output file (LFN/PFN)  - steps[...].outputLFNs - this is final result.
 
 ### For Merge job type case
 
@@ -37,7 +38,8 @@ following is a user input
 
 1. Search the document A.root is in "LFNArray" list.
 2. Check the job type, if it is meta_data.jobtype == "Merge"
-3. Retrieve all input files (it should be multiple input files) 
-   * you can check the file name without unmerged string and exclude logArchive.tar.gz file (This is intermediate result to keep for each job)
-   * Of get from steps[...].input[...].lfn
+3. Retrieve all input files (There should be multiple input files in LFNArray).
+   There are 2 ways to check input file list 
+   * you can select the file name without unmerged string and exclude logArchive.tar.gz file from LFNArray
+   * Or get the lfns from steps[...].input[...].lfn - more precise way
 4. go to step 1 in simple case above for each input files found. (These files are the A.root in simple case)
