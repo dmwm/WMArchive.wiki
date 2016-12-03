@@ -21,7 +21,7 @@ give me the logArchive for the job that produced this file
 
 * finally, run your spark job with the `myspark` script. Depending on the time range, it can take > 10min.
 
-`myspark --script=LogFinder --spec=lfn.json`
+`myspark --script=LogFinder --spec=lfn.json --yarn`
 
 In the end, you get an output like
 
