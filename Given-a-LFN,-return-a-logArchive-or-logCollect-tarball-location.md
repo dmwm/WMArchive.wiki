@@ -11,7 +11,7 @@ give me the logArchive for the job that produced this file
 * create a CERN kerberos token with `kinit`
 * setup the spark/WMArchive environment:
 
-`source /data/wma/setup.sh`
+`source /data/srv/current/apps/wmarchive/etc/profile.d/init.sh`
 
 * construct a json spec file with your query. This query must have the LFN that you are looking for and a time range to be searched. In this case it would be (e.g. lfn.json):
 
