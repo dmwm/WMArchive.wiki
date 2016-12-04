@@ -4,8 +4,20 @@ We developed tools to use pyspark platform in order to run Map-Reduce job, see [
 
 It based on idea of using pyspark to look-up Avro files on HDFS. Each file then can be loaded into spark context object and processed via Map-Reduce functions. We can use the same idea to find records on HDFS. For that we provide several pre-defined classes, e.g. [RecordFinder](https://github.com/dmwm/WMArchive/blob/master/src/python/WMArchive/PySpark/RecordFinder.py). It defines MapReduce class whose purpose to select records based on provided spec. The latter is just python dictionary which can be passed to myspark. The class has basic spec parser (which so far only convert strings into regex patterns) and match function. The latter check if given record matches the given spec. If conditions are met the mapper method of MapReduce will return such record, otherwise it returns empty dict. The reducer method collect all records and filter out empty ones. At the end we'll have list of found records.
 
+### Environment
+To run myspark job you need a node which provides hadoop libraries. For general usage please login to CERN analytix node. Here all steps you need to setup your environment
+
+```
+ssh analytix
+cd <YOUR_WORK_DIR>
+git clone git@github.com:dmwm/WMArchive.git
+cd WMArchive
+export PYTHONPATH=$PWD/WMArchive/src/python/
+export PATH=$PWD/bin:$PATH
+```
+
 ### Usage
-To find your records in WMArchive you need to setup WMArchive environment and use myspark script. Here is all options for myspark script:
+To find your records in WMArchive you need to setup WMArchive environment and use myspark script. 
 
 ```
 myspark --help
