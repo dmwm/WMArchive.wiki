@@ -1,15 +1,17 @@
 ### Searching for the logArchive or logCollect tar-balls
+For setting up environment on CERN analytix node please see (this page)[https://github.com/dmwm/WMArchive/wiki/How-to-find-records-on-HDFS-using-pyspark]
+
 Here is the procedure to find where are the logs for a specific job/LFN. The initial use case is, for instance,
 give me the logArchive for the job that produced this file
 `/store/unmerged/RunIISummer15wmLHEGS/ST_FCNC-TLL_Tleptonic_kappa_zut-MadGraph5-pythia8/LHE/MCRUN2_71_V1-v1/130000/A685DDD8-5CA1-E611-9020-A0000420FE80.root`
 
-* Then you have to first log in into vocms013 (or the production WMArchive node)
+* Then you have to first log in into CERN analytix node or WMArchive node (vocms013)
 * cd to your working area, e.g.: 
 
 `/data/user/amaltaro/`
 
 * create a CERN kerberos token with `kinit`
-* setup the spark/WMArchive environment:
+* setup the spark/WMArchive environment, see (this page)[https://github.com/dmwm/WMArchive/wiki/How-to-find-records-on-HDFS-using-pyspark] for CERN analytix node. On vocms013 you can do:
 
 `source /data/srv/current/apps/wmarchive/etc/profile.d/init.sh`
 
