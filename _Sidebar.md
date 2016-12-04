@@ -1,13 +1,13 @@
 ## End-user tools
-[Setup/Examples](https://github.com/dmwm/WMArchive/wiki/How-to-find-records-on-HDFS-using-pyspark)
-[LogCollect/LogArchive](https://github.com/dmwm/WMArchive/wiki/Given-a-LFN,-return-a-logArchive-or-logCollect-tarball-location)
-[QueryLanguage](https://github.com/dmwm/WMArchive/wiki/WMArchive-queries)
+* [Setup/Examples](https://github.com/dmwm/WMArchive/wiki/How-to-find-records-on-HDFS-using-pyspark)
+* [LogCollect/LogArchive](https://github.com/dmwm/WMArchive/wiki/Given-a-LFN,-return-a-logArchive-or-logCollect-tarball-location)
+* [QueryLanguage](https://github.com/dmwm/WMArchive/wiki/WMArchive-queries)
 
 ## WMArchive internals
-[Architecture](https://github.com/dmwm/WMArchive/wiki/WMArchive-architecture)
-[Tools](https://github.com/dmwm/WMArchive/wiki/WMArchive-tools)
-[Dependencies](https://github.com/dmwm/WMArchive/wiki/Dependencies)
-[Configuration](https://github.com/dmwm/WMArchive/wiki/Configuration-example)
-[LogCollect look-up](https://github.com/dmwm/WMArchive/wiki/Steps-for-Querying-LogCollect-file-Location)
-[VM setup](https://github.com/dmwm/WMArchive/wiki/VM-hadoop-setup-instructions)
+* [Architecture](https://github.com/dmwm/WMArchive/wiki/WMArchive-architecture)
+* [Tools](https://github.com/dmwm/WMArchive/wiki/WMArchive-tools)
+* [Dependencies](https://github.com/dmwm/WMArchive/wiki/Dependencies)
+* [Configuration](https://github.com/dmwm/WMArchive/wiki/Configuration-example)
+* [LogCollect look-up](https://github.com/dmwm/WMArchive/wiki/Steps-for-Querying-LogCollect-file-Location)
+* [VM setup](https://github.com/dmwm/WMArchive/wiki/VM-hadoop-setup-instructions)
 
