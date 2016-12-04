@@ -1,3 +1,6 @@
+# This page is obsolete
+We keep it for reference.
+
 ## Mongo to HDFS/Hive migration
 This document sums up necessary steps to migrate data from MongoDB storage into HDFS and then use Hive to query it.
 First, we need to inject data into MongoDB. It can be done either using pymongo directly or use [testClient](https://github.com/dmwm/WMArchive/blob/master/test/python/testClient.py) tool from WMArchive. The later assumes you setup WMArchive as service and read local file and replicated it N-times to MongoDB. Here is command you need to do in your shell:
