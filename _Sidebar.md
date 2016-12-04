@@ -5,6 +5,7 @@
 
 ## WMArchive internals
 * [Architecture](https://github.com/dmwm/WMArchive/wiki/WMArchive-architecture)
+* [Benchmarks](https://github.com/dmwm/WMArchive/wiki/Avro-data-format-benchmark)
 * [Tools](https://github.com/dmwm/WMArchive/wiki/WMArchive-tools)
 * [Dependencies](https://github.com/dmwm/WMArchive/wiki/Dependencies)
 * [Configuration](https://github.com/dmwm/WMArchive/wiki/Configuration-example)
