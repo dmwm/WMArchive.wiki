@@ -1,1 +1,1 @@
-(CMS collaboration)[http://cms.web.cern.ch/]
+[CMS collaboration](http://cms.web.cern.ch/)
