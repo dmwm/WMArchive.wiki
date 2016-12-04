@@ -1,3 +1,6 @@
+# This page is obsolete for end-users
+We keep it for reference.
+
 ## How to run MapReduce jobs over WMArchive store
 
 The [pydoop](http://crs4.github.io/pydoop/index.html) package provides convenient way to run MapReduce jobs over files stored on HDFS. Here we'll explain details how to write simple MapReduce job and run it on Hadoop cluster.
