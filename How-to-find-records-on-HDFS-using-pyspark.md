@@ -12,7 +12,7 @@ ssh analytix
 cd <YOUR_WORK_DIR>
 git clone git@github.com:dmwm/WMArchive.git
 cd WMArchive
-export PYTHONPATH=$PWD/WMArchive/src/python/
+export PYTHONPATH=$PWD/WMArchive/src/python:/afs/cern.ch/user/v/valya/public/spark:/usr/lib/spark/python
 export PATH=$PWD/bin:$PATH
 ```
 
