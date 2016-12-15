@@ -30,4 +30,7 @@ this is necessary since scp command is invoked from a service (wma) account for 
 /data/vm_manage.sh start
 ```
 
-**6** Verify that logs are updated with 200 OK status in POST requests.
+**6** Verify that logs are updated with 200 OK status in POST requests
+```
+tail /data/srv/logs/wmarchive/wmarchive-`date +%T%m%d`.log
+```
