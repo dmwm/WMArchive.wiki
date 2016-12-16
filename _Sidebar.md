@@ -11,5 +11,6 @@
 * [Configuration](https://github.com/dmwm/WMArchive/wiki/Configuration-example)
 * [LogCollect look-up](https://github.com/dmwm/WMArchive/wiki/Steps-for-Querying-LogCollect-file-Location)
 * [Install tips](https://github.com/dmwm/WMArchive/wiki/Production-node-install-instructions)
+* [Schema migration](https://github.com/dmwm/WMArchive/wiki/Schema-upgrade)
 * [VM setup](https://github.com/dmwm/WMArchive/wiki/VM-hadoop-setup-instructions)
 
