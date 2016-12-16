@@ -1,7 +1,7 @@
 ## Schema upgrade procedure
 WMArchive relies on fixed schema to generate avro files from JSON data format. The schema migration should be done in two phases. First, we need to generate new schema and then we should stop service, place it to HDFS and restart the service. Below we'll outline all steps.
 
-### Schema generation procedure
+### Schema generation
 To upgrade the schema for WMArchvie we need to perform the following steps:
 
 1. update [schema](https://github.com/dmwm/WMArchive/blob/master/src/python/WMArchive/Schemas/FWJRProduction.py) in WMArchive tree
@@ -27,7 +27,7 @@ bin/wmexceptions --fout=%i/data/wmexceptions.json
 ```
 at this stage the new schema file is available at `/data/srv/state/wmarchive/avro/schemas/current.avsc`. Now we're ready to put it to HDFS.
 
-### Schema migration to HDFS
+### Schema migration
 At this step we're ready to put schema to HDFS. To do that please follow these steps:
 
 Stop WMArchive service
