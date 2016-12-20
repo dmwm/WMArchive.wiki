@@ -73,11 +73,11 @@ Please note, a spec file may support a pattern conditions, e.g.
 {"spec":{"task": "/AbcCde_Task_Data_test_(7842|2526|3820|4291)/RECO", "timerange":[20161129,20161201]}, "fields":[]}
 ```
 
-Find records for cmsRun attributes, e.g. prep_id. For those who are interested to find records based on cmsRun attributes you'll need to use RecordFinderCMSRun script. For instance, if you're interested in prep_id, define your spec as following:
+Find records for cmsRun attributes, e.g. prep_id:
 ```
 {"spec":{"prep_id":"SUS-RunIISummer16DR80Premix-00169", "timerange":[20161129, 20161201]}, "fields":[]}
 ```
 then you'll run it as following:
 ```
-myspark --spec=cond.spec --script=RecordFinderCMSRun --records-output=records.json
+myspark --spec=cond.spec --script=RecordFinder --records-output=records.json
 ```
