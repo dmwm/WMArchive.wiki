@@ -13,7 +13,7 @@ cd <YOUR_WORK_DIR>
 git clone git@github.com:dmwm/WMCore.git
 git clone git@github.com:dmwm/WMArchive.git
 cd WMArchive
-export PYTHONPATH=$PWD/WMArchive/src/python:$PWD/../WMCore/src/oython:/afs/cern.ch/user/v/valya/public/spark:/usr/lib/spark/python
+export PYTHONPATH=$PWD/WMArchive/src/python:$PWD/../WMCore/src/python:/afs/cern.ch/user/v/valya/public/spark:/usr/lib/spark/python
 export PATH=$PWD/bin:$PATH
 ```
 
