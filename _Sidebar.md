@@ -13,4 +13,5 @@
 * [Install tips](https://github.com/dmwm/WMArchive/wiki/Production-node-install-instructions)
 * [Schema migration](https://github.com/dmwm/WMArchive/wiki/Schema-upgrade)
 * [VM setup](https://github.com/dmwm/WMArchive/wiki/VM-hadoop-setup-instructions)
+* [WMArchive and CERN MONIT](https://github.com/dmwm/WMArchive/wiki/MONIT-and-AMQ-support-in-WMArchvie)
 
