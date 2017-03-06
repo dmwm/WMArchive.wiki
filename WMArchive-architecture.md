@@ -17,7 +17,7 @@ WMArchive is based on [WMCore](https://github.com/dmwm/WMCore) REST framework an
 
 ![WMArchive architecture](https://github.com/dmwm/WMArchive/blob/master/doc/images/WMArchiveArchitecture.png)
 
-Currently, we choose MongoDB as short-term storage technology (others are available as well, e.g. FileIO, AvroIO or can be easily added). It will serve the purpose of the *buffer* for incoming requests. The data are stored via [MongoIO](https://github.com/dmwm/WMArchive/blob/master/src/python/WMArchive/Storage/MongoIO.py) storage layer. Every document carries *wmaid* (unique WMArchive id) and *stype* (storage type) attributes. The later is used as status attribute to indicate where data is located, e.g. in mongo or hdfs. Later data are moved into long-term storage HDFS via [HdfsIO](https://github.com/dmwm/WMArchive/blob/master/src/python/WMArchive/Storage/HdfsIO.py) storage layer.
+Currently, we choose MongoDB as short-term storage technology (others are available as well, e.g. FileIO, AvroIO or can be easily added). It will serve the purpose of the *buffer* for incoming requests. The data are stored via [MongoIO](https://github.com/dmwm/WMArchive/blob/master/src/python/WMArchive/Storage/MongoIO.py) storage layer. Every document carries *wmaid* (unique WMArchive id) and *stype* (storage type) attributes. The later is used as status attribute to indicate where data is located, e.g. in mongo or hdfs.
 
 The choice of short-term storage engine is defined in [WMArchive configuration](https://github.com/dmwm/WMArchive/wiki/Configuration-example). Each storage is defined via its URI:
 * *fileio* for FileIO, e.g. ```fileio:/path/storage```
@@ -26,7 +26,9 @@ The choice of short-term storage engine is defined in [WMArchive configuration](
 * *hdfsio* for HdfsIO, e.g. ```hdfsio:/test/data.avsc```
 The avroio and hdfsio must specify schema file in their path. The schema file is used to convert FWRJ JSON documents into Avro format used by particular storage.
 
-We complement WMArchive service by two cronjobs, one to continuously move data from short-term storage to long-term one and another to clean-up short-term storage. When former is succeed it changes the *stype* attribute of the document from one storage value to another, e.g. mongodb->hdfsio. The later is used to regulate short-term storage capacity or bugger capacity. For example the clan-up job will remove only migrated docs which will be expired after 3 months.
+We complement WMArchive service by two cronjobs, one to continuously move data from STS to LTS and another to clean-up short-term storage. When former is succeed it changes the *stype* attribute of the document from one storage value to another, e.g. mongodb->hdfsio. The later is used to regulate STS capacity. For example the clan-up job will remove only migrated docs which will be expired after 3 months.
+
+We used [StompAMQ](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/Services/StompAMQ/StompAMQ.py) WMCore module to feed aggregated data from WMArchive to CERN MONIT system. This is done via stand-along cronjob which invokes spark job over given file on HDFS, collects stats for a single day and push data into STS and CERN MONIT systems (the later is done via AMQ request).
 
 WMArchive supports the following HTTP requests:
 * GET request to fetch a given document from the archive, e.g. /wmarchive/data/UID, where UID is unique id of the document. This method is used when a user place a query which is routed to HDFS/Spark platform and executed on user behave on analytics cluster. The results of the job are stored into Short Term Storage and user is provided with UID of the job. Using such UID user can fetch results later via GET request.
