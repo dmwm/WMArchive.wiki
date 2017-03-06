@@ -1,6 +1,14 @@
 ## WMArchive architecture
 
-WMArchive is based on [WMCore](https://github.com/dmwm/WMCore) REST framework and consists of the following components, see Fig 1
+The WMArchive architecture is shown in figure below:
+
+![WMArchive architecture](https://github.com/dmwm/WMArchive/blob/master/doc/images/WMArchiveArchitecture20170306.png)
+
+It consist of core framework, REST server and series of cronjob scripts. The data are pushed to WMArchive via REST APIs. These data are routed to internal Short-Term Storage (STS), current MongoDB. The separate daemon reads data from STS, merge records together, convert JSON to Avro and writes Avro files to local file system. Then we use a migration script (cronjob) to push data into Long-Term Storage (LTS), currently HDFS. As data written to LTS we use yet another script (cronjob) to aggregate data for hourly/daily jobs and push aggregated data both to STS and CERN MONIT systems.
+
+### Components
+
+WMArchive is based on [WMCore](https://github.com/dmwm/WMCore) REST framework and consists of the following components:
 * REST web server, see [RestApi](https://github.com/dmwm/WMArchive/blob/master/src/python/WMArchive/Service/RestApi.py)
   * the server provides very basic web UI via [FrontPage](https://github.com/dmwm/WMArchive/blob/master/src/python/WMArchive/Service/FrontPage.py) class
   * The HTTP requests are handled by [Data](https://github.com/dmwm/WMArchive/blob/master/src/python/WMArchive/Service/Data.py) class
