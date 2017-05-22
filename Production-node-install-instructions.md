@@ -1,3 +1,118 @@
+## Instructions notes to install WMArchive on production CC7 node (vocms0182)
+
+### Step 1
+```
+sudo -u wma /bin/bash
+sudo yum install libxslt.x86_64 libxml2.x86_64
+```
+
+### Step 2
+```
+sudo -l
+sudo yum -y install git.x86_64
+mkdir -p /tmp/foo
+cd /tmp/foo
+git clone git://github.com/dmwm/deployment.git cfg
+```
+
+**IMPORTANT to avoid user id clashes**
+```
+cd cfg
+patch -p1 < cfg_proxy.patch
+cd -
+```
+
+```
+cfg/Deploy -t dummy -s post $PWD system/devvm
+```
+
+### Step 3
+```
+To: px.support@cern.ch
+Cc: cms-service-webtools@cern.ch
+Subject: myproxy registration request for HOSTNAME
+
+Could you please add the following host certificate to myproxy.cern.ch
+trusted_retrievers, authorized_retrievers, authorized_renewers policy?
+This is a development server for CMS web services and requires use of
+grid proxy certificates.
+
+/DC=ch/DC=cern/OU=computers/CN=HOSTNAME.cern.ch
+
+Regards,
+Your Name
+```
+
+### Step 4
+adjust your packages in /data/cfg/PKG/deploy
+```
+deploy_pkg comp cms+wmarchive v00.06.04-comp
+deploy_pkg comp cms+PhedexReplicaMonitoring v00.00.16
+deploy_pkg comp external+mongo 3.2.10
+```
+
+**create install area**
+```
+(cd /data; git clone git://github.com/dmwm/deployment.git cfg && cd cfg && git reset --hard HG1705b)
+```
+
+**create phedexreplicamonitoring service area (OPTIONAL, use when installing this package)**
+```
+mkdir /data/srv/HG1705b/config/phedexreplicamonitoring
+sudo chown _sw /data/srv/HG1705b/config/phedexreplicamonitoring
+```
+
+**install services**
+```
+(VER=HG1705b REPO="comp.valya" A=/data/cfg/admin; cd /data; $A/InstallDev -A slc7_amd64_gcc630 -R comp@$VER -s image -v $VER -r comp=$REPO -u valya -p "admin backend frontend mongodb wmarchive phedexreplicamonitoring")
+```
+
+**create wma.keytab file**
+```
+cd /tmp
+ktutil:  addent -password -p valya@CERN.CH -k 1 -e rc4-hmac
+Password for valya@CERN.CH:
+ktutil:  addent -password -p valya@CERN.CH -k 1 -e aes256-cts
+Password for valya@CERN.CH:
+ktutil:  wkt wma.keytab
+ktutil:  quit
+```
+
+**generate wma.keytab file**
+```
+sudo mv wma.keytab /data/srv/state/wmarchive/
+sudo chown _wmarchive /data/srv/state/wmarchive/wma.keytab
+sudo chgrp _wmarchive /data/srv/state/wmarchive/wma.keytab
+```
+
+**create pbr.keytab**
+```
+mkdir /data/srv/state/phedexreplicamonitoring
+sudo chown _phedexreplicamonitoring /data/srv/state/phedexreplicamonitoring
+sudo chgrp _phedexreplicamonitoring /data/srv/state/phedexreplicamonitoring
+sudo cp /data/srv/state/wmarchive/wma.keytab /data/srv/state/phedexreplicamonitoring/prm.keytab
+sudo chown _phedexreplicamonitoring /data/srv/state/phedexreplicamonitoring/prm.keytab
+sudo chgrp _phedexreplicamonitoring /data/srv/state/phedexreplicamonitoring/prm.keytab
+```
+
+**create wma_broker.json file**
+```
+cat > /data/srv/state/wmarchive/wma_broker.json
+PASTE ITS CONTENT HERE
+Ctrl-D
+
+sudo chown _wmarchive /data/srv/state/wmarchive/wma_broker.json
+sudo chgrp _wmarchive /data/srv/state/wmarchive/wma_broker.json
+```
+
+**start services**
+```
+(A=/data/cfg/admin; cd /data; $A/InstallDev -s start)
+```
+
+Reference:
+[1] https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/vm-setup.html
+
 ## Instructions to install WMArchive on production node (vocms071)
 
 **1** Login to vocms071 and switch to wma account:
