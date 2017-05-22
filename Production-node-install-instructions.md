@@ -121,6 +121,7 @@ Ctrl-D
 
 sudo chown _wmarchive /data/srv/state/wmarchive/wma_broker.json
 sudo chgrp _wmarchive /data/srv/state/wmarchive/wma_broker.json
+sudo chmod go-rwx /data/srv/state/wmarchive/wma_broker.json
 ```
 
 **start services**
