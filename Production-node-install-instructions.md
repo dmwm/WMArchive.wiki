@@ -15,7 +15,7 @@ cd /tmp/foo
 git clone git://github.com/dmwm/deployment.git cfg
 ```
 
-**IMPORTANT to avoid user id clashes**
+**IMPORTANT to avoid user id clashes**, please use [cfg_proxy.patch](https://github.com/dmwm/WMArchive/wiki/cfg_proxy.patch) file and/or adjust it as necessary:
 ```
 cd cfg
 patch -p1 < cfg_proxy.patch
