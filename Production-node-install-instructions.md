@@ -26,6 +26,13 @@ cd -
 cfg/Deploy -t dummy -s post $PWD system/devvm
 ```
 
+**log out and log in again**
+```
+exit
+sudo -u wma /bin/bash
+```
+this will take care of resetting id's for wma account.
+
 ### Step 3
 ```
 To: px.support@cern.ch
@@ -44,16 +51,16 @@ Your Name
 ```
 
 ### Step 4
-adjust your packages in /data/cfg/PKG/deploy
+**create install area**
+```
+(cd /data; git clone git://github.com/dmwm/deployment.git cfg && cd cfg && git reset --hard HG1705b)
+```
+
+adjust your packages in /data/cfg/PKG/deploy if necessary to new versions, e.g.
 ```
 deploy_pkg comp cms+wmarchive v00.06.04-comp
 deploy_pkg comp cms+PhedexReplicaMonitoring v00.00.16
 deploy_pkg comp external+mongo 3.2.10
-```
-
-**create install area**
-```
-(cd /data; git clone git://github.com/dmwm/deployment.git cfg && cd cfg && git reset --hard HG1705b)
 ```
 
 **create phedexreplicamonitoring service area (OPTIONAL, use when installing this package)**
