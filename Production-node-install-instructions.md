@@ -84,9 +84,10 @@ sudo chown _sw /data/srv/HG1705b/config/phedexreplicamonitoring
 ```
 and repeat **install service** command.
 
-**create wma.keytab file**
+**create wma.keytab file** (replace valya with your user name):
 ```
 cd /tmp
+ktutil
 ktutil:  addent -password -p valya@CERN.CH -k 1 -e rc4-hmac
 Password for valya@CERN.CH:
 ktutil:  addent -password -p valya@CERN.CH -k 1 -e aes256-cts
