@@ -18,6 +18,8 @@ git clone git://github.com/dmwm/deployment.git cfg
 **IMPORTANT to avoid user id clashes**, please use [cfg_proxy.patch](https://github.com/dmwm/WMArchive/wiki/cfg_proxy.patch) file and/or adjust it as necessary:
 ```
 cd cfg
+patch -p1 --dry-run < cfg_proxy.patch
+# if everything is ok apply the patch
 patch -p1 < cfg_proxy.patch
 cd -
 ```
@@ -54,6 +56,14 @@ Your Name
 **create install area**
 ```
 (cd /data; git clone git://github.com/dmwm/deployment.git cfg && cd cfg && git reset --hard HG1705b)
+```
+re-apply the [cfg_proxy.patch](https://github.com/dmwm/WMArchive/wiki/cfg_proxy.patch) patch to cfg area:
+```
+cd cfg
+patch -p1 --dry-run < cfg_proxy.patch
+# if everything is ok apply the patch
+patch -p1 < cfg_proxy.patch
+cd -
 ```
 
 adjust your packages in /data/cfg/PKG/deploy if necessary to new versions, e.g.
