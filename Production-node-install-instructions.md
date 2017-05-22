@@ -73,16 +73,16 @@ deploy_pkg comp cms+PhedexReplicaMonitoring v00.00.16
 deploy_pkg comp external+mongo 3.2.10
 ```
 
-**create phedexreplicamonitoring service area (OPTIONAL, use when installing this package)**
-```
-mkdir /data/srv/HG1705b/config/phedexreplicamonitoring
-sudo chown _sw /data/srv/HG1705b/config/phedexreplicamonitoring
-```
-
 **install services**
 ```
 (VER=HG1705b REPO="comp.valya" A=/data/cfg/admin; cd /data; $A/InstallDev -A slc7_amd64_gcc630 -R comp@$VER -s image -v $VER -r comp=$REPO -u valya -p "admin backend frontend mongodb wmarchive phedexreplicamonitoring")
 ```
+if above procedure will fail, it is due to phedexreplicamonitoring service. the fix is easy:
+```
+mkdir /data/srv/HG1705b/config/phedexreplicamonitoring
+sudo chown _sw /data/srv/HG1705b/config/phedexreplicamonitoring
+```
+and repeat **install service** command.
 
 **create wma.keytab file**
 ```
