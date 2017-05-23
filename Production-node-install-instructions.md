@@ -18,9 +18,18 @@ git clone git://github.com/dmwm/deployment.git cfg
 **IMPORTANT to avoid user id clashes**, please use [cfg_proxy.patch](https://github.com/dmwm/WMArchive/wiki/cfg_proxy.patch) file and/or adjust it as necessary:
 ```
 cd cfg
-patch -p1 --dry-run < cfg_proxy.patch
+patch -p1 --dry-run < ../cfg_proxy.patch
 # if everything is ok apply the patch
-patch -p1 < cfg_proxy.patch
+patch -p1 < ../cfg_proxy.patch
+cd -
+```
+
+**fix backends files in frontend configuration**, please use [cfg_backends.patch](https://github.com/dmwm/WMArchive/wiki/cfg_backends.patch) file and/or adjust it as necessary:
+```
+cd cfg
+patch -p1 --dry-run < cfg_backends.patch
+# if everything is ok apply the patch
+patch -p1 < ../cfg_backends.patch
 cd -
 ```
 
@@ -124,13 +133,16 @@ sudo chgrp _wmarchive /data/srv/state/wmarchive/wma_broker.json
 sudo chmod go-rwx /data/srv/state/wmarchive/wma_broker.json
 ```
 
+**adjust backends files**
+In order to properly redirect your requests please make sure to check /data/srv/current/config/backend*.txt files
+
 **start services**
 ```
 (A=/data/cfg/admin; cd /data; $A/InstallDev -s start)
 ```
 
-Reference:
-[1] https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/vm-setup.html
+**Reference:**
+1. https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/vm-setup.html
 
 ## Instructions to install WMArchive on production node (vocms071)
 
