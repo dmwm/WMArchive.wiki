@@ -90,6 +90,7 @@ if above procedure will fail, it is due to phedexreplicamonitoring service. the 
 ```
 mkdir /data/srv/HG1705b/config/phedexreplicamonitoring
 sudo chown _sw /data/srv/HG1705b/config/phedexreplicamonitoring
+sudo chmod g+w /data/srv/state/phedexreplicamonitoring
 ```
 and repeat **install service** command.
 
