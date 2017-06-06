@@ -4,6 +4,7 @@
 ```
 sudo -u wma /bin/bash
 sudo yum install libxslt.x86_64 libxml2.x86_64
+sudo yum install unzip.x86_64 zip.x86_64
 ```
 
 ### Step 2
