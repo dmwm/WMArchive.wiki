@@ -32,12 +32,12 @@ At this step we're ready to put schema to HDFS. To do that please follow these s
 
 Stop WMArchive service
 ```
-ssh vocms071
+ssh vocms082
 sudo -u wma /bin/bash
 /data/vm_manage.sh stop
 ```
 
-1. move any avro files from `/data/srv/state/wmarchive/avro/data/` to `/data/srv/state/wmarchive/avro/migrate` area. This is necessary due to the fact that existing avro files were generated with previous schema
+1. move any avro files from `/data/srv/state/wmarchive/avro/data/{fwjr,crab}` to `/data/srv/state/wmarchive/avro/migrate/{fwjr,crab}` areas. This is necessary due to the fact that existing avro files were generated with previous schema
 
 1. put schema to HDFS area:
 ```
