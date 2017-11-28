@@ -27,7 +27,7 @@ WMArchive is [CMS](http://cms.web.cern.ch/) data-service to store FrameWork JobR
 
 **Dashboard and  Explantion**:
 - [Time & CPU](https://monit-kibana.cern.ch/kibana/goto/6edab98d4163b8da0cff1610e0a416f6)
-- [Host & All](https://monit-kibana.cern.ch/kibana/goto/8fc609f77944a1f378852cd65a0961f5)
+- [Host & All](https://monit-kibana.cern.ch/kibana/goto/a913b3902db1c78c635275d80fe7ca33)
 - [Notes for Time & CPU Plots](https://github.com/dmwm/WMArchive/blob/master/doc/explanationOfPlotsOfDashboard.md)
 
 **Outlook:**
