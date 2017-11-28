@@ -26,7 +26,7 @@ WMArchive is [CMS](http://cms.web.cern.ch/) data-service to store FrameWork JobR
 - [Aggregation procedure](https://github.com/dmwm/WMArchive/blob/master/doc/aggregation-procedure.md)
 
 **Dashboard and  Explantion**:
-- [Time & CPU](https://monit-kibana.cern.ch/kibana/goto/5390243b9703ef913d61e9bc91a0c125)
+- [Time & CPU](https://monit-kibana.cern.ch/kibana/goto/6edab98d4163b8da0cff1610e0a416f6)
 - [Host & All](https://monit-kibana.cern.ch/kibana/goto/8fc609f77944a1f378852cd65a0961f5)
 - [Notes for Time & CPU Plots](https://github.com/dmwm/WMArchive/blob/master/doc/explanationOfPlotsOfDashboard.md)
 
