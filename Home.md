@@ -11,6 +11,14 @@ sudo -i -u wma /bin/bash
 /data/vm_manage.sh start
 ```
 
+If you do not want to use this wrapper, then you can use the standard commands for managing
+services in our VMs, like:
+```
+(A=/data/cfg/admin; cd /data; $A/InstallDev -s status:wmarchive)
+(A=/data/cfg/admin; cd /data; $A/InstallDev -s stop:wmarchive)
+(A=/data/cfg/admin; cd /data; $A/InstallDev -s start:wmarchive)
+```
+
 ### Web interface
 WMArchvie web interface is accessible via `/wmarchive/web/performance`, while its APIs via `/wmarchive/web/apis` URLs.
 
