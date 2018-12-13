@@ -1,5 +1,5 @@
 ### Searching for the logArchive or logCollect tar-balls
-For setting up environment on CERN analytix node please see [this page](https://github.com/dmwm/WMArchive/wiki/How-to-find-records-on-HDFS-using-pyspark)
+For setting up environment on CERN analytix node please see [this page](https://github.com/dmwm/WMArchive/wiki/How-to-find-records-on-HDFS-using-pyspark) or scroll down for instructions on lxplus7.
 
 Here is the procedure to find where are the logs for a specific job/LFN. The initial use case is, for instance,
 give me the logArchive for the job that produced this file
