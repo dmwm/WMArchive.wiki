@@ -61,3 +61,36 @@ which contains both the logArchive and logCollect tar-balls. To fetch the logCol
 
 `xrdcp root://castorcms.cern.ch//castor/cern.ch/cms/store/logs/prod/2016/11/WMAgent/pdmvserv_EXO-RunIISummer16MiniAODv2-00065_00033_v0__161115_160653_2105/pdmvserv_EXO-RunIISummer16MiniAODv2-00065_00033_v0__161115_160653_2105-LogCollect-cabinet-5-5-6-2-logs.tar .`
 
+### Instructions how to find LFN log archives on lxplus7
+Login to lxplus7 (not to lxplus) and perform the following setup:
+```
+ssh lxplus7
+git clone git@github.com:dmwm/WMArchive.git
+export PATH=$PWD/WMArchive/bin:$PATH
+export PYTHONPATH=/afs/cern.ch/user/v/valya/workspace/tmp/findLFNs/WMArchive/src/python:$PYTHONPATH
+```
+
+Then create your JSON query with your favorite LFN and time frame to look-up
+its data on HDFS, then save it in lfn.json file:
+```
+{"spec":{"lfn":"/store/mc/RunIIAutumn18DRPremix/ZZTo4L_TuneCP5_13TeV_powheg_pythia8/AODSIM/102X_upgrade2018_realistic_v15_ext2-v2/20002/0C5EC553-7089-1F42-A99E-2B2D935ABF52.root","timerange":[20181001,20181210]},
+"fields":[]}
+```
+
+Run spark job:
+```
+# always get new kerberos token
+kinit $USER@cern.ch
+# run myspark script with LogFiner workflow and your lfn.json spec
+myspark --script=LogFinder --spec=lfn.json --yarn
+```
+
+After job finished (approximately 20-30 min because of wide time-range)
+you should see the following result:
+
+```
+{"fields": [], "spec": {"query":
+["/store/unmerged/logs/prod/2018/12/7/sagarwal_task_HIG-RunIIFall18wmLHEGS-00373__v1_T_181105_193901_1638/HIG-RunIIFall18wmLHEGS-00373_0/HIG-RunIIAutumn18DRPremix-00213_0/HIG-RunIIAutumn18DRPremix-00213_1/0002/0/da05e1c9-b686-43b6-bca3-8a55c3298fc9-4-0-logArchive.tar.gz"],
+"timerange": [20181001, 20181210]}, "queries":
+["/store/unmerged/logs/prod/2018/12/7/sagarwal_task_HIG-RunIIFall18wmLHEGS-00373__v1_T_181105_193901_1638/HIG-RunIIFall18wmLHEGS-00373_0/HIG-RunIIAutumn18DRPremix-00213_0/HIG-RunIIAutumn18DRPremix-00213_1/0002/0/da05e1c9-b686-43b6-bca3-8a55c3298fc9-4-0-logArchive.tar.gz"]}
+```
