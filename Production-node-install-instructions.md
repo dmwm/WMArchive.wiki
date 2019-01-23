@@ -146,9 +146,9 @@ In order to properly redirect your requests please make sure to check /data/srv/
 **Reference:**
 1. https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/vm-setup.html
 
-## Instructions to install WMArchive on production node (vocms071)
+## Instructions to install WMArchive on production node (vocms0182)
 
-**1** Login to vocms071 and switch to wma account:
+**1** Login to vocms0182 and switch to wma account:
 ```
 sudo -u wma /bin/bash
 ```
@@ -182,3 +182,15 @@ this is necessary since scp command is invoked from a service (wma) account for 
 ```
 tail /data/srv/logs/wmarchive/wmarchive-`date +%T%m%d`.log
 ```
+
+**7** adjust home area
+By default the install procedure will use `/data/empty` area as home account. This area is read-only. Starting with Spark 2.X all spark jobs will use `$HOME/.ivy2` area for caching purposes. Therefore you'll need to adjust the `/data/empty` accordingly. Here are the steps:
+```
+# change permission
+sudo chmod u+w /data/empty
+# create ivy2 caching area elsewhere, e.g.
+mkdir /data/ivy2
+# link this area into home area
+sudo ln -s /data/ivy2 /data/empty/.ivy2
+```
+Later you can check that this area will contain `cache` and `jars` sub-directories when first Spark job is run.
