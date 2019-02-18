@@ -8,7 +8,11 @@ It based on idea of using pyspark to look-up Avro files on HDFS. Each file then 
 To run myspark job you need a node which provides hadoop libraries. For general usage please login to CERN analytix node. Here all steps you need to setup your environment
 
 ```
-ssh analytix
+ssh lxplus7
+# setup environment to access analytix cluster
+source /cvmfs/sft.cern.ch/lcg/views/LCG_93/x86_64-centos7-gcc62-opt/setup.sh # this is for centos7 machines
+source /cvmfs/sft.cern.ch/lcg/etc/hadoop-confext/hadoop-setconf.sh analytix
+# get local copy of WMArchvie/WMCore code
 cd <YOUR_WORK_DIR>
 git clone git@github.com:dmwm/WMCore.git
 git clone git@github.com:dmwm/WMArchive.git
