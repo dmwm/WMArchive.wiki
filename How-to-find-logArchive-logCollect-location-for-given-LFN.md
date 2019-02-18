@@ -65,7 +65,12 @@ which contains both the logArchive and logCollect tar-balls. To fetch the logCol
 Login to lxplus7 (not to lxplus) and perform the following setup:
 ```
 ssh lxplus7
+# setup environment to access analytix cluster
+source /cvmfs/sft.cern.ch/lcg/views/LCG_93/x86_64-centos7-gcc62-opt/setup.sh # this is for centos7 machines
+source /cvmfs/sft.cern.ch/lcg/etc/hadoop-confext/hadoop-setconf.sh analytix
+# get local copy of WMArchvie code
 git clone git@github.com:dmwm/WMArchive.git
+# setup WMArchive environment
 export PATH=$PWD/WMArchive/bin:$PATH
 export PYTHONPATH=$PWD/WMArchive/src/python:$PYTHONPATH
 ```
