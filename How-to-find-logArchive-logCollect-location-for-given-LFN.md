@@ -67,7 +67,7 @@ Login to lxplus7 (not to lxplus) and perform the following setup:
 ssh lxplus7
 git clone git@github.com:dmwm/WMArchive.git
 export PATH=$PWD/WMArchive/bin:$PATH
-export PYTHONPATH=/afs/cern.ch/user/v/valya/workspace/tmp/findLFNs/WMArchive/src/python:$PYTHONPATH
+export PYTHONPATH=$PWD/WMArchive/src/python:$PYTHONPATH
 ```
 
 Then create your JSON query with your favorite LFN and time frame to look-up
