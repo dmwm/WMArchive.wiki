@@ -1,6 +1,6 @@
 ## End-user tools
 * [Setup/Examples](https://github.com/dmwm/WMArchive/wiki/How-to-find-records-on-HDFS-using-pyspark)
-* [LogCollect/LogArchive](https://github.com/dmwm/WMArchive/wiki/Given-a-LFN,-return-a-logArchive-or-logCollect-tarball-location)
+* [LogCollect/LogArchive](https://github.com/dmwm/WMArchive/wiki/How-to-find-logArchive-logCollect-location-for-given-LFN)
 * [QueryLanguage](https://github.com/dmwm/WMArchive/wiki/WMArchive-queries)
 
 ## WMArchive internals
